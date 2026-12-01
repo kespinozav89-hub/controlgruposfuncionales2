@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="bauhaus">
+  <title>Control N°2 · Grupos Funcionales (II° Medio)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Neo-Brutalista Bauhaus + Paleta solicitada) */
+      --background: #f7f5ed;
+      --surface-container-low: #ffffff;
+      --surface-container: #efece0;
+      --surface-container-high: #e4e0d0;
+
+      /* Ink */
+      --on-surface: #002b49;
+      --on-surface-variant: #254863;
+
+      /* Lines */
+      --outline: #002b49;
+      --outline-variant: #b7c0c7;
+
+      /* Accents */
+      --primary: #002b49;
+      --on-primary: #f7f5ed;
+      --primary-container: #ffea00;
+      --on-primary-container: #002b49;
+      --secondary: #ff007f;
+      --secondary-ink: #b00057;
+      --tertiary: #0055ff;
+      --error: #b80028;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #0c6b3f;
+      --positive-bg: #e3f5ec;
+      --warning: #945d00;
+      --warning-bg: #fff5cc;
+      --error-bg: #fde8ec;
+      --focus: #002b49;
+      --circle-hover-bg: rgba(255, 234, 0, 0.22);
+      --circle-selected-bg: rgba(255, 0, 127, 0.12);
+      --circle-focused-bg: rgba(255, 234, 0, 0.38);
+      --modal-scrim: rgba(0, 43, 73, 0.78);
+
+      /* Data series */
+      --data-1: #ff007f;
+      --data-2: #002b49;
+      --data-3: #0055ff;
+      --data-4: #9a7300;
+      --data-context: #9aa6af;
+
+      /* Fonts */
+      --font-headline: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--outline);
+      --offset-shadow-pink: 5px 5px 0 var(--secondary);
+      --offset-shadow-sm: 3px 3px 0 var(--outline);
+      --offset-shadow-pink-sm: 3px 3px 0 var(--secondary);
+      --rule-heavy: 6px solid var(--outline);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: var(--on-surface);
+      background-color: var(--background);
+      background-image: radial-gradient(var(--outline-variant) 1.35px, transparent 1.35px);
+      background-size: 18px 18px;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    .hidden { display: none !important; }
+
+    /* Typography helpers */
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+    }
+
+    .kicker-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .kicker-pink {
+      background: var(--secondary-ink);
+      color: var(--on-primary);
+    }
+
+    .title-display {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .title-display mark {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 var(--space-xs);
+      box-decoration-break: clone;
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    /* Neo-Brutalist Cards & Blocks */
+    .block {
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    .block-pink-shadow {
+      box-shadow: var(--offset-shadow-pink);
+    }
+
+    .block-yellow {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .block-cream {
+      background: var(--surface-container);
+    }
+
+    /* Masthead / Header */
+    .masthead {
+      border-top: var(--rule-heavy);
+      border-bottom: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      box-shadow: var(--offset-shadow-pink);
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .meta-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--border-medium);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-headline);
+      font-size: var(--body-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-pink-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--offset-shadow-pink);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Start / Registration Screen */
+    .start-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .form-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+
+    .form-control {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    select.form-control {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+
+    .form-control:focus {
+      background: var(--warning-bg);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .form-error {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--error-bg);
+      border: var(--border-medium);
+      border-left: 6px solid var(--error);
+      color: var(--error);
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+    }
+
+    .rule-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .rule-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border: var(--border-medium);
+    }
+
+    .rule-badge {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 2px 6px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    /* Exam HUD */
+    .exam-hud {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) auto auto auto;
+      gap: var(--space-md);
+      align-items: center;
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .hud-student {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hud-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .hud-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .timer-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-pink-sm);
+      min-width: 132px;
+    }
+
+    .timer-box.timer-urgent {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .timer-box.timer-urgent .hud-label {
+      color: var(--on-error);
+    }
+
+    .timer-digits {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .hud-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--border-medium);
+      background: var(--surface-container);
+      min-width: 112px;
+    }
+
+    .hud-pill.warning-active {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .hud-pill .hud-num {
+      font-family: var(--font-label);
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Navigation Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-headline);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-thick);
+      cursor: pointer;
+      box-shadow: var(--offset-shadow-sm);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      transform: translate(-1px, -1px);
+      background: var(--surface-container);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-pink-sm);
+    }
+
+    .tab-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Section opening */
+    .section-open {
+      border-top: var(--space-sm) solid var(--secondary);
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Item I Interactive Polyfunctional Molecule */
+    .molecule-stage {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-pink);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .molecule-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .fg-hotspot {
+      cursor: pointer;
+    }
+
+    .fg-circle {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 3.5;
+      stroke-dasharray: 8 5;
+      transition: stroke var(--dur-micro) var(--ease-out), fill var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .fg-hotspot:hover .fg-circle {
+      stroke: var(--outline);
+      fill: var(--circle-hover-bg);
+    }
+
+    .fg-hotspot.encircled .fg-circle {
+      stroke: var(--secondary);
+      stroke-dasharray: none;
+      stroke-width: 4;
+      fill: var(--circle-selected-bg);
+    }
+
+    .fg-hotspot.focused .fg-circle {
+      stroke: var(--outline);
+      stroke-width: 4.5;
+      fill: var(--circle-focused-bg);
+    }
+
+    .fg-badge-rect {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 2.5;
+    }
+
+    .fg-hotspot.encircled .fg-badge-rect {
+      fill: var(--primary-container);
+    }
+
+    .fg-hotspot.focused .fg-badge-rect {
+      fill: var(--secondary);
+    }
+
+    .fg-badge-text {
+      font-family: var(--font-label);
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--outline);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .fg-hotspot.focused .fg-badge-text {
+      fill: var(--on-primary);
+    }
+
+    .fg-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .fg-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .fg-card.active-card {
+      background: var(--warning-bg);
+      box-shadow: var(--offset-shadow-pink);
+      transform: translate(-2px, -2px);
+    }
+
+    .fg-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .fg-status-pill {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border: var(--border-medium);
+      background: var(--surface-container);
+    }
+
+    .fg-status-pill.done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Question Cards (Item II & Item IV) */
+    .questions-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      box-shadow: var(--offset-shadow);
+    }
+
+    .question-card.answered {
+      border-left: 8px solid var(--primary-container);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+
+    .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .q-pts {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 3px 8px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+    }
+
+    .q-prompt {
+      font-weight: 600;
+      font-size: 1.03rem;
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      max-width: 72ch;
+    }
+
+    .chem-figure {
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--border-medium);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .chem-figure svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: var(--body-size);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background: var(--surface-container);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .option-btn.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-pink-sm);
+      font-weight: 700;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      border: var(--border-medium);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .chem-formula {
+      font-family: var(--font-label);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* Footer bar inside exam */
+    .exam-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      border: var(--border-thick);
+      background: var(--surface-container);
+      box-shadow: var(--offset-shadow);
+    }
+
+    /* Modal (Anti-cheat sanction) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-scrim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 999;
+    }
+
+    .modal-card {
+      max-width: 540px;
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      border-top: 10px solid var(--secondary);
+      box-shadow: 8px 8px 0 var(--primary-container);
+      padding: var(--space-xl);
+    }
+
+    /* Results View */
+    .results-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .grade-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: var(--space-lg);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-pink);
+    }
+
+    .grade-big {
+      font-family: var(--font-headline);
+      font-size: clamp(3rem, 2.2rem + 3vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .stat-tile {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .stat-num {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .review-item {
+      border: var(--border-thick);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .review-item.is-correct {
+      border-left: 8px solid var(--positive);
+    }
+
+    .review-item.is-wrong {
+      border-left: 8px solid var(--error);
+    }
+
+    .status-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border: var(--border-medium);
+    }
+
+    .status-chip.ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .status-chip.bad {
+      background: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .lock-banner {
+      padding: var(--space-md) var(--space-lg);
+      background: var(--error-bg);
+      border: var(--border-thick);
+      border-left: 10px solid var(--secondary);
+      color: var(--error);
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+    }
+
+    @media (max-width: 820px) {
+      .start-grid,
+      .results-hero {
+        grid-template-columns: 1fr;
+      }
+      .exam-hud {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .exam-hud {
+        grid-template-columns: 1fr;
+      }
+      .masthead, .block, .question-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Static Masthead -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div>
+          <span class="kicker">Química Orgánica · II° Medio · Preparación PAES</span>
+          <h1 class="title-display">Control N°2: <mark>Grupos Funcionales</mark></h1>
+        </div>
+        <div class="meta-strip" aria-label="Especificaciones de la evaluación">
+          <span class="meta-tag">32 Puntos</span>
+          <span class="meta-tag">40 Minutos</span>
+          <span class="meta-tag">Exigencia 60%</span>
+          <span class="meta-tag">Escala 1,2 – 7,0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: START & REGISTRATION -->
+    <main id="screen-start">
+      <div class="start-grid">
+        <section class="block block-pink-shadow" aria-labelledby="reg-heading">
+          <span class="kicker kicker-yellow">Registro Obligatorio</span>
+          <h2 id="reg-heading" style="margin-top: var(--space-sm);">Identificación del Estudiante</h2>
+          <p style="margin-top: 0; color: var(--on-surface-variant);">
+            Ingresa tus datos completos antes de iniciar. El temporizador de 40 minutos y el sistema de supervisión comenzarán únicamente cuando presiones <strong>Comenzar Evaluación</strong>.
+          </p>
+
+          <form id="start-form" onsubmit="handleStartSubmit(event)" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="student-name">Nombre Completo</label>
+              <input
+                type="text"
+                id="student-name"
+                class="form-control"
+                autocomplete="name"
+                placeholder="Ej: Valentina Rojas Morales"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="student-course">Curso</label>
+              <select id="student-course" class="form-control" required>
+                <option value="">Selecciona tu curso…</option>
+                <option value="II°A">II°A</option>
+                <option value="II°B">II°B</option>
+                <option value="II°C">II°C</option>
+              </select>
+            </div>
+
+            <div id="start-error" class="form-error hidden" role="alert"></div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Comenzar Evaluación
+            </button>
+          </form>
+        </section>
+
+        <aside class="block block-cream" aria-labelledby="rules-heading">
+          <span class="kicker kicker-pink">Protocolo y Cobertura</span>
+          <h2 id="rules-heading" style="margin-top: var(--space-sm);">Instrucciones Clave</h2>
+          <ul class="rule-list">
+            <li>
+              <span class="rule-badge">TIEMPO</span>
+              <span>Dispones de <strong>40 minutos</strong> continuos. Al agotarse el tiempo la evaluación se cerrará y calificará automáticamente.</span>
+            </li>
+            <li>
+              <span class="rule-badge">ESCALA</span>
+              <span>Puntaje total de <strong>32 puntos</strong> al 60% de exigencia (<strong>19,2 pts = Nota 4,0</strong>; mínima 1,2 y máxima 7,0).</span>
+            </li>
+            <li>
+              <span class="rule-badge">SEGURIDAD</span>
+              <span>Sistema anti-trampa activo: cambiar de pestaña o minimizar la ventana genera una sanción. Al <strong>2° intento</strong> la prueba se bloquea automáticamente.</span>
+            </li>
+            <li>
+              <span class="rule-badge">CONTENIDOS</span>
+              <span>Evaluación centrada en <strong>halogenuros, alcoholes, aldehídos, cetonas, ésteres, éteres y ácidos carboxílicos</strong> según nomenclatura IUPAC.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: ACTIVE EXAM -->
+    <section id="screen-exam" class="hidden" aria-label="Evaluación en curso">
+      <!-- Live HUD -->
+      <div class="exam-hud" role="region" aria-label="Panel de control del estudiante">
+        <div class="hud-student">
+          <span class="hud-label">Estudiante · Curso</span>
+          <span class="hud-value" id="hud-student-info">—</span>
+        </div>
+
+        <div class="timer-box" id="timer-box" aria-live="polite">
+          <span class="hud-label">Tiempo Restante</span>
+          <span class="timer-digits" id="timer-display">40:00</span>
+        </div>
+
+        <div class="hud-pill">
+          <span class="hud-label">Respondidas</span>
+          <span class="hud-num" id="hud-progress">0 / 24</span>
+        </div>
+
+        <div class="hud-pill" id="hud-warnings-pill">
+          <span class="hud-label">Infracciones</span>
+          <span class="hud-num" id="hud-warnings">0 / 2</span>
+        </div>
+      </div>
+
+      <!-- Item Tabs -->
+      <nav class="tab-bar" aria-label="Navegación entre ítems de la prueba">
+        <button type="button" class="tab-btn active" id="tab-btn-1" onclick="switchTab(1)">
+          <span>Ítem I · Molécula Polifuncional</span>
+          <span class="tab-badge" id="tab-badge-1">0/6</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">
+          <span>Ítem II · Conceptos y Fórmulas</span>
+          <span class="tab-badge" id="tab-badge-2">0/10</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-4" onclick="switchTab(4)">
+          <span>Ítem IV · Nomenclatura IUPAC</span>
+          <span class="tab-badge" id="tab-badge-4">0/8</span>
+        </button>
+      </nav>
+
+      <!-- TAB PANEL 1: ÍTEM I -->
+      <div id="panel-item-1">
+        <div class="section-open">
+          <span class="kicker kicker-yellow">Ítem I · 6 Puntos (1 pto c/u)</span>
+          <h2 style="margin-top: var(--space-xs);">Identificación en Molécula Polifuncional</h2>
+          <p style="margin: 0; max-width: 72ch; color: var(--on-surface-variant);">
+            Haz clic directamente sobre cada grupo funcional en la estructura (1 al 6). Al seleccionarlo, se encerrará automáticamente en un círculo destacado y podrás elegir su nombre correspondiente en el listado inferior.
+          </p>
+        </div>
+
+        <div class="molecule-stage">
+          <svg
+            id="poly-molecule-svg"
+            class="molecule-svg"
+            viewBox="0 0 940 315"
+            role="img"
+            aria-label="Molécula orgánica polifuncional con seis grupos funcionales interactivos numerados del 1 al 6"
+          >
+            <!-- Carbon-heteroatom backbone bonds -->
+            <g stroke="var(--outline)" stroke-width="3.2" stroke-linecap="round">
+              <!-- HO - C1 -->
+              <line x1="66" y1="168" x2="132" y2="168" />
+              <!-- C1 = O (double bond) -->
+              <line x1="127" y1="168" x2="127" y2="96" />
+              <line x1="137" y1="168" x2="137" y2="96" />
+              <!-- C1 - C2 -->
+              <line x1="132" y1="168" x2="216" y2="168" />
+              <!-- C2 - Cl -->
+              <line x1="216" y1="168" x2="216" y2="246" />
+              <!-- C2 - C3 -->
+              <line x1="216" y1="168" x2="296" y2="168" />
+              <!-- C3 - C4 -->
+              <line x1="296" y1="168" x2="376" y2="168" />
+              <!-- C4 = O (double bond) -->
+              <line x1="371" y1="168" x2="371" y2="96" />
+              <line x1="381" y1="168" x2="381" y2="96" />
+              <!-- C4 - C5 -->
+              <line x1="376" y1="168" x2="456" y2="168" />
+              <!-- C5 - O_ether -->
+              <line x1="456" y1="168" x2="536" y2="168" />
+              <!-- O_ether - C6 -->
+              <line x1="536" y1="168" x2="616" y2="168" />
+              <!-- C6 - C7 -->
+              <line x1="616" y1="168" x2="696" y2="168" />
+              <!-- C7 - OH -->
+              <line x1="696" y1="168" x2="696" y2="246" />
+              <!-- C7 - C8 -->
+              <line x1="696" y1="168" x2="776" y2="168" />
+              <!-- C8 - C9 -->
+              <line x1="776" y1="168" x2="852" y2="168" />
+              <!-- C9 = O (double bond) -->
+              <line x1="847" y1="168" x2="847" y2="96" />
+              <line x1="857" y1="168" x2="857" y2="96" />
+              <!-- C9 - H -->
+              <line x1="852" y1="168" x2="906" y2="168" />
+            </g>
+
+            <!-- Atom label backing pills + text -->
+            <g font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="var(--outline)" text-anchor="middle" dominant-baseline="central">
+              <!-- HO -->
+              <rect x="34" y="153" width="42" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="55" y="168">HO</text>
+
+              <!-- C1 -->
+              <rect x="120" y="153" width="24" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="132" y="168">C</text>
+
+              <!-- O1 -->
+              <rect x="118" y="75" width="28" height="28" rx="3" fill="var(--surface-container-low)" />
+              <text x="132" y="89">O</text>
+
+              <!-- C2 (CH) -->
+              <rect x="198" y="153" width="36" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="216" y="168">CH</text>
+
+              <!-- Cl -->
+              <rect x="198" y="238" width="36" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="216" y="253">Cl</text>
+
+              <!-- C3 (CH2) -->
+              <rect x="272" y="153" width="48" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="294" y="168">CH<tspan dy="5" font-size="12">2</tspan></text>
+
+              <!-- C4 (C) -->
+              <rect x="364" y="153" width="24" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="376" y="168">C</text>
+
+              <!-- O4 -->
+              <rect x="362" y="75" width="28" height="28" rx="3" fill="var(--surface-container-low)" />
+              <text x="376" y="89">O</text>
+
+              <!-- C5 (CH2) -->
+              <rect x="432" y="153" width="48" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="454" y="168">CH<tspan dy="5" font-size="12">2</tspan></text>
+
+              <!-- O_ether -->
+              <rect x="520" y="153" width="32" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="536" y="168">O</text>
+
+              <!-- C6 (CH2) -->
+              <rect x="592" y="153" width="48" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="614" y="168">CH<tspan dy="5" font-size="12">2</tspan></text>
+
+              <!-- C7 (CH) -->
+              <rect x="678" y="153" width="36" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="696" y="168">CH</text>
+
+              <!-- OH -->
+              <rect x="676" y="238" width="40" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="696" y="253">OH</text>
+
+              <!-- C8 (CH2) -->
+              <rect x="752" y="153" width="48" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="774" y="168">CH<tspan dy="5" font-size="12">2</tspan></text>
+
+              <!-- C9 (C) -->
+              <rect x="840" y="153" width="24" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="852" y="168">C</text>
+
+              <!-- O9 -->
+              <rect x="838" y="75" width="28" height="28" rx="3" fill="var(--surface-container-low)" />
+              <text x="852" y="89">O</text>
+
+              <!-- H9 -->
+              <rect x="896" y="153" width="26" height="30" rx="3" fill="var(--surface-container-low)" />
+              <text x="909" y="168">H</text>
+            </g>
+
+            <!-- Interactive Clickable Hotspots (6 Functional Groups) -->
+            <!-- Group 1: Carboxylic Acid -->
+            <g class="fg-hotspot" id="fg-spot-1" role="button" tabindex="0" aria-label="Grupo funcional 1" onclick="selectFunctionalZone(1)" onkeydown="handleZoneKey(event, 1)">
+              <ellipse class="fg-circle" cx="95" cy="128" rx="70" ry="68" />
+              <rect class="fg-badge-rect" x="30" y="54" width="26" height="26" rx="2" />
+              <text class="fg-badge-text" x="43" y="67">1</text>
+            </g>
+
+            <!-- Group 2: Halide (-Cl) -->
+            <g class="fg-hotspot" id="fg-spot-2" role="button" tabindex="0" aria-label="Grupo funcional 2" onclick="selectFunctionalZone(2)" onkeydown="handleZoneKey(event, 2)">
+              <ellipse class="fg-circle" cx="216" cy="245" rx="44" ry="42" />
+              <rect class="fg-badge-rect" x="248" y="232" width="26" height="26" rx="2" />
+              <text class="fg-badge-text" x="261" y="245">2</text>
+            </g>
+
+            <!-- Group 3: Ketone -->
+            <g class="fg-hotspot" id="fg-spot-3" role="button" tabindex="0" aria-label="Grupo funcional 3" onclick="selectFunctionalZone(3)" onkeydown="handleZoneKey(event, 3)">
+              <ellipse class="fg-circle" cx="376" cy="128" rx="48" ry="66" />
+              <rect class="fg-badge-rect" x="312" y="54" width="26" height="26" rx="2" />
+              <text class="fg-badge-text" x="325" y="67">3</text>
+            </g>
+
+            <!-- Group 4: Ether -->
+            <g class="fg-hotspot" id="fg-spot-4" role="button" tabindex="0" aria-label="Grupo funcional 4" onclick="selectFunctionalZone(4)" onkeydown="handleZoneKey(event, 4)">
+              <ellipse class="fg-circle" cx="536" cy="168" rx="52" ry="42" />
+              <rect class="fg-badge-rect" x="523" y="96" width="26" height="26" rx="2" />
+              <text class="fg-badge-text" x="536" y="109">4</text>
+            </g>
+
+            <!-- Group 5: Alcohol (-OH) -->
+            <g class="fg-hotspot" id="fg-spot-5" role="button" tabindex="0" aria-label="Grupo funcional 5" onclick="selectFunctionalZone(5)" onkeydown="handleZoneKey(event, 5)">
+              <ellipse class="fg-circle" cx="696" cy="245" rx="46" ry="42" />
+              <rect class="fg-badge-rect" x="730" y="232" width="26" height="26" rx="2" />
+              <text class="fg-badge-text" x="743" y="245">5</text>
+            </g>
+
+            <!-- Group 6: Aldehyde -->
+            <g class="fg-hotspot" id="fg-spot-6" role="button" tabindex="0" aria-label="Grupo funcional 6" onclick="selectFunctionalZone(6)" onkeydown="handleZoneKey(event, 6)">
+              <ellipse class="fg-circle" cx="868" cy="128" rx="60" ry="68" />
+              <rect class="fg-badge-rect" x="790" y="54" width="26" height="26" rx="2" />
+              <text class="fg-badge-text" x="803" y="67">6</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="fg-cards-container" class="fg-cards-grid"></div>
+      </div>
+
+      <!-- TAB PANEL 2: ÍTEM II -->
+      <div id="panel-item-2" class="hidden">
+        <div class="section-open">
+          <span class="kicker kicker-yellow">Ítem II · 10 Puntos (1 pto c/u)</span>
+          <h2 style="margin-top: var(--space-xs);">Selección Múltiple: Propiedades, Estructuras y Fórmulas</h2>
+          <p style="margin: 0; max-width: 72ch; color: var(--on-surface-variant);">
+            Selecciona la alternativa correcta para cada enunciado o estructura orgánica.
+          </p>
+        </div>
+
+        <div id="item2-questions" class="questions-stack"></div>
+      </div>
+
+      <!-- TAB PANEL 4: ÍTEM IV -->
+      <div id="panel-item-4" class="hidden">
+        <div class="section-open">
+          <span class="kicker kicker-yellow">Ítem IV · 16 Puntos (2 pts c/u)</span>
+          <h2 style="margin-top: var(--space-xs);">Reconocimiento y Nomenclatura IUPAC</h2>
+          <p style="margin: 0; max-width: 72ch; color: var(--on-surface-variant);">
+            Analiza la cadena principal, la jerarquía de grupos funcionales y los localizadores para determinar el nombre IUPAC exacto de cada compuesto.
+          </p>
+        </div>
+
+        <div id="item4-questions" class="questions-stack"></div>
+      </div>
+
+      <!-- Bottom Navigation & Final Submit -->
+      <div class="exam-footer-actions">
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" id="prev-item-btn" onclick="stepTab(-1)">
+            Ítem Anterior
+          </button>
+          <button type="button" class="btn btn-secondary" id="next-item-btn" onclick="stepTab(1)">
+            Siguiente Ítem
+          </button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md);">
+          <span id="submit-hint" style="font-family: var(--font-label); font-size: var(--label-size); font-weight: 700;"></span>
+          <button type="button" class="btn btn-primary" id="submit-exam-btn" onclick="handleManualSubmit(this)">
+            Finalizar y Entregar Evaluación
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULTS & PEDAGOGICAL FEEDBACK -->
+    <section id="screen-results" class="hidden" aria-label="Resultados de la evaluación">
+      <div id="locked-alert-banner" class="lock-banner hidden" role="alert">
+        EVALUACIÓN BLOQUEADA POR SEGURIDAD: Se alcanzó el límite máximo de 2 infracciones (cambio de pestaña o minimización de ventana). Tu calificación se calculó automáticamente con las respuestas registradas hasta el momento del bloqueo.
+      </div>
+
+      <div class="results-hero">
+        <div class="block">
+          <span class="kicker kicker-pink" id="result-status-kicker">Evaluación Finalizada</span>
+          <h2 id="result-student-title" style="margin-top: var(--space-sm);">Resultados Oficiales</h2>
+          <p id="result-meta-line" style="margin: 0; color: var(--on-surface-variant);"></p>
+
+          <div class="summary-stats">
+            <div class="stat-tile">
+              <div class="hud-label">Puntaje Total</div>
+              <div class="stat-num" id="res-points">0 / 32</div>
+            </div>
+            <div class="stat-tile">
+              <div class="hud-label">Porcentaje</div>
+              <div class="stat-num" id="res-percent">0%</div>
+            </div>
+            <div class="stat-tile">
+              <div class="hud-label">Ítem I</div>
+              <div class="stat-num" id="res-i1">0 / 6</div>
+            </div>
+            <div class="stat-tile">
+              <div class="hud-label">Ítem II</div>
+              <div class="stat-num" id="res-i2">0 / 10</div>
+            </div>
+            <div class="stat-tile">
+              <div class="hud-label">Ítem IV</div>
+              <div class="stat-num" id="res-i4">0 / 16</div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg);">
+            <button type="button" class="btn btn-primary" onclick="downloadReport()">
+              Descargar Informe (.txt)
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-exam-btn" onclick="handleResetExam(this)">
+              Nueva Evaluación
+            </button>
+          </div>
+        </div>
+
+        <div class="grade-panel">
+          <span class="kicker">Calificación Final (60% Exig.)</span>
+          <div class="grade-big" id="res-grade">1,2</div>
+          <p id="res-grade-verdict" style="font-weight: 700; margin: var(--space-xs) 0 0 0;"></p>
+          <p style="font-size: 0.85rem; margin: var(--space-xs) 0 0 0;">
+            Escala chilena: Nota mínima 1,2 · Corte 60% (19,2 pts) = 4,0 · Nota máxima 7,0.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-open" style="margin-top: var(--space-xl);">
+        <span class="kicker">Retroalimentación PAES</span>
+        <h2 style="margin-top: var(--space-xs);">Revisión Detallada por Pregunta</h2>
+      </div>
+
+      <div id="results-review-list"></div>
+    </section>
+  </div>
+
+  <!-- Anti-cheat Warning Modal (1st Infraction) -->
+  <div id="infraction-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <span class="kicker kicker-pink">Sistema Anti-Trampa · Advertencia 1 de 2</span>
+      <h2 id="modal-title" style="margin-top: var(--space-sm);">Infracción de Seguridad Detectada</h2>
+      <p id="modal-reason" style="font-weight: 600; color: var(--error);"></p>
+      <p>
+        Durante el Control N°2 no está permitido cambiar de pestaña, abrir otras aplicaciones ni minimizar la ventana.
+        <strong>Al segundo intento fallido, la prueba se bloqueará automáticamente y se calculará tu nota con lo respondido hasta ese instante.</strong>
+      </p>
+      <button type="button" class="btn btn-primary" onclick="closeInfractionModal()" style="width: 100%; margin-top: var(--space-sm);">
+        Entendido, volver a la evaluación
+      </button>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & CURRICULUM DATA (II° Medio Chile - Oxigenados y Halogenuros)
+    // =========================================================================
+    const TOTAL_SECONDS = 40 * 60; // 40 minutos
+    const MAX_POINTS = 32;
+    const EXIGENCY = 0.60;
+    const MIN_GRADE = 1.2;
+    const PASS_GRADE = 4.0;
+    const MAX_GRADE = 7.0;
+
+    const ALLOWED_GROUP_OPTIONS = [
+      `Halogenuro`,
+      `Alcohol`,
+      `Aldehído`,
+      `Cetona`,
+      `Éster`,
+      `Éter`,
+      `Ácido carboxílico`
+    ];
+
+    const ITEM1_GROUPS = [
+      {
+        id: 1,
+        hint: `Extremo izquierdo: grupo —COOH`,
+        correct: `Ácido carboxílico`,
+        feedback: `El grupo —C(=O)OH ubicado en el carbono terminal corresponde a un ácido carboxílico.`
+      },
+      {
+        id: 2,
+        hint: `Sustituyente halógeno: —Cl`,
+        correct: `Halogenuro`,
+        feedback: `Un átomo de cloro (—Cl) unido directamente a un carbono sp³ constituye un halogenuro de alquilo.`
+      },
+      {
+        id: 3,
+        hint: `Grupo carbonilo interno: —C(=O)—`,
+        correct: `Cetona`,
+        feedback: `El grupo carbonilo (C=O) enlazado a dos átomos de carbono internos identifica a una cetona.`
+      },
+      {
+        id: 4,
+        hint: `Puente de oxígeno entre carbonos: —CH₂—O—CH₂—`,
+        correct: `Éter`,
+        feedback: `Un átomo de oxígeno unido mediante enlaces simples a dos carbonos sp³ (R—O—R') es un éter.`
+      },
+      {
+        id: 5,
+        hint: `Grupo hidroxilo unido a carbono saturado: —OH`,
+        correct: `Alcohol`,
+        feedback: `El grupo hidroxilo (—OH) unido a un carbono tetraédrico que no posee otro oxígeno corresponde a un alcohol.`
+      },
+      {
+        id: 6,
+        hint: `Carbonilo terminal unido a hidrógeno: —C(=O)H`,
+        correct: `Aldehído`,
+        feedback: `El grupo formilo (—CHO) ubicado en el extremo de la cadena pertenece a un aldehído.`
+      }
+    ];
+
+    // Helper for SVG molecular rendering (crisp Neo-Brutalist skeletal + semi-condensed hybrid)
+    function renderChemSVG(spec) {
+      const w = spec.width || 460;
+      const h = spec.height || 170;
+      let bondsSvg = ``;
+
+      spec.bonds.forEach(function(b) {
+        const a = spec.nodes.find(function(n) { return n.id === b.from; });
+        const c = spec.nodes.find(function(n) { return n.id === b.to; });
+        if (!a || !c) return;
+        if (b.order === 2) {
+          const dx = c.x - a.x;
+          const dy = c.y - a.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = (-dy / len) * 4.2;
+          const ny = (dx / len) * 4.2;
+          bondsSvg += `<line x1="${a.x + nx}" y1="${a.y + ny}" x2="${c.x + nx}" y2="${c.y + ny}" stroke="var(--outline)" stroke-width="2.8" stroke-linecap="round" />`;
+          bondsSvg += `<line x1="${a.x - nx}" y1="${a.y - ny}" x2="${c.x - nx}" y2="${c.y - ny}" stroke="var(--outline)" stroke-width="2.8" stroke-linecap="round" />`;
+        } else {
+          bondsSvg += `<line x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="var(--outline)" stroke-width="2.8" stroke-linecap="round" />`;
+        }
+      });
+
+      let nodesSvg = ``;
+      spec.nodes.forEach(function(n) {
+        if (!n.label) return;
+        const formatted = n.label
+          .replace(/₂/g, `<tspan dy="4" font-size="11">2</tspan><tspan dy="-4" font-size="16">&#8203;</tspan>`)
+          .replace(/₃/g, `<tspan dy="4" font-size="11">3</tspan><tspan dy="-4" font-size="16">&#8203;</tspan>`);
+        const boxW = Math.max(24, n.label.length * 11 + 10);
+        const boxH = 26;
+        nodesSvg += `<rect x="${n.x - boxW / 2}" y="${n.y - boxH / 2}" width="${boxW}" height="${boxH}" rx="2" fill="var(--background)" />`;
+        nodesSvg += `<text x="${n.x}" y="${n.y}" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="var(--outline)" text-anchor="middle" dominant-baseline="central">${formatted}</text>`;
+      });
+
+      return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${spec.aria}">${bondsSvg}${nodesSvg}</svg>`;
+    }
+
+    const ITEM2_QUESTIONS = [
+      {
+        id: `i2_q1`,
+        num: 1,
+        prompt: `¿Cuál de los siguientes compuestos orgánicos corresponde a un éster?`,
+        options: [
+          { key: `A`, html: `<span class="chem-formula">CH₃ — CH₂ — CHO</span>` },
+          { key: `B`, html: `<span class="chem-formula">CH₃ — O — CH₃</span>` },
+          { key: `C`, html: `<span class="chem-formula">CH₃ — CO — CH₃</span>` },
+          { key: `D`, html: `<span class="chem-formula">CH₃ — CH₂ — COOH</span>` },
+          { key: `E`, html: `<span class="chem-formula">CH₃ — COOCH₃</span>` }
+        ],
+        correct: `E`,
+        feedback: `La fórmula CH₃—COOCH₃ (etanoato de metilo) contiene el grupo funcional éster (—COO—R'). Las opciones A, B, C y D corresponden respectivamente a un aldehído, un éter, una cetona y un ácido carboxílico.`
+      },
+      {
+        id: `i2_q2`,
+        num: 2,
+        prompt: `La siguiente estructura representa un compuesto orgánico. ¿A qué función orgánica pertenece?`,
+        molecule: {
+          width: 440,
+          height: 150,
+          aria: `Estructura de cuatro carbonos en cadena con doble enlace a oxígeno y un enlace simple a oxígeno unido a un grupo metilo`,
+          nodes: [
+            { id: `c1`, x: 58, y: 96, label: `H₃C` },
+            { id: `c2`, x: 142, y: 96, label: `CH₂` },
+            { id: `c3`, x: 226, y: 96, label: `C` },
+            { id: `o1`, x: 226, y: 32, label: `O` },
+            { id: `o2`, x: 304, y: 96, label: `O` },
+            { id: `c4`, x: 382, y: 96, label: `CH₃` }
+          ],
+          bonds: [
+            { from: `c1`, to: `c2`, order: 1 },
+            { from: `c2`, to: `c3`, order: 1 },
+            { from: `c3`, to: `o1`, order: 2 },
+            { from: `c3`, to: `o2`, order: 1 },
+            { from: `o2`, to: `c4`, order: 1 }
+          ]
+        },
+        options: [
+          { key: `A`, text: `Aldehído` },
+          { key: `B`, text: `Cetona` },
+          { key: `C`, text: `Alcohol` },
+          { key: `D`, text: `Éster` },
+          { key: `E`, text: `Ácido carboxílico` }
+        ],
+        correct: `D`,
+        feedback: `El carbono carbonílico (C=O) está unido a un átomo de oxígeno que a su vez enlaza a un radical metilo (—O—CH₃), lo cual define al grupo éster (propanoato de metilo).`
+      },
+      {
+        id: `i2_q3`,
+        num: 3,
+        prompt: `Un determinado compuesto químico está formado por carbono, hidrógeno y oxígeno. Presenta un grupo carbonilo ubicado en el extremo de la cadena carbonada, unido a un átomo de hidrógeno. Considerando estas características estructurales, se puede deducir que el compuesto corresponde a:`,
+        options: [
+          { key: `A`, text: `Una cetona.` },
+          { key: `B`, text: `Un alcohol.` },
+          { key: `C`, text: `Un aldehído.` },
+          { key: `D`, text: `Un ácido carboxílico.` },
+          { key: `E`, text: `Un éster.` }
+        ],
+        correct: `C`,
+        feedback: `Un carbonilo terminal unido a un hidrógeno (—CHO) caracteriza exclusivamente a los aldehídos.`
+      },
+      {
+        id: `i2_q4`,
+        num: 4,
+        prompt: `De las propiedades y aplicaciones de los aldehídos, ¿cuál de las siguientes afirmaciones es FALSA?`,
+        options: [
+          { key: `A`, text: `Son moléculas que presentan polaridad debido al grupo carbonilo.` },
+          { key: `B`, text: `Presentan un grupo carbonilo (C=O) en su estructura.` },
+          { key: `C`, text: `Se utilizan como preservantes de muestras biológicas (ej. formaldehído).` },
+          { key: `D`, text: `Tienen puntos de ebullición mayores a los alcoholes de masa molar semejante.` }
+        ],
+        correct: `D`,
+        feedback: `Los aldehídos no pueden formar puentes de hidrógeno entre sus propias moléculas (carecen de enlace O—H), por lo que sus puntos de ebullición son menores que los de los alcoholes de masa molar comparable.`
+      },
+      {
+        id: `i2_q5`,
+        num: 5,
+        prompt: `¿Cuál es el nombre IUPAC que recibe la estructura de la imagen?`,
+        molecule: {
+          width: 500,
+          height: 175,
+          aria: `Estructura orgánica con seis carbonos en cadena principal, grupo carbonilo en posición dos y grupo metilo en posición cinco`,
+          nodes: [
+            { id: `c1`, x: 48, y: 92, label: `H₃C` },
+            { id: `c2`, x: 124, y: 92, label: `C` },
+            { id: `o2`, x: 124, y: 30, label: `O` },
+            { id: `c3`, x: 204, y: 92, label: `CH₂` },
+            { id: `c4`, x: 286, y: 92, label: `CH₂` },
+            { id: `c5`, x: 368, y: 92, label: `CH` },
+            { id: `m5`, x: 368, y: 150, label: `CH₃` },
+            { id: `c6`, x: 448, y: 92, label: `CH₃` }
+          ],
+          bonds: [
+            { from: `c1`, to: `c2`, order: 1 },
+            { from: `c2`, to: `o2`, order: 2 },
+            { from: `c2`, to: `c3`, order: 1 },
+            { from: `c3`, to: `c4`, order: 1 },
+            { from: `c4`, to: `c5`, order: 1 },
+            { from: `c5`, to: `m5`, order: 1 },
+            { from: `c5`, to: `c6`, order: 1 }
+          ]
+        },
+        options: [
+          { key: `A`, text: `5-metil-2-hexanona` },
+          { key: `B`, text: `2-metil-5-hexanona` },
+          { key: `C`, text: `5-metil-hexanona` },
+          { key: `D`, text: `2,5-dimetilhexanona` }
+        ],
+        correct: `A`,
+        feedback: `La cadena principal tiene 6 carbonos (hexanona). Se numera desde el extremo izquierdo para asignar el localizador más bajo al grupo principal cetona (C2), dejando el sustituyente metilo en C5: 5-metil-2-hexanona.`
+      },
+      {
+        id: `i2_q6`,
+        num: 6,
+        prompt: `¿Cuál es el nombre IUPAC que recibe la estructura de la imagen?`,
+        molecule: {
+          width: 400,
+          height: 185,
+          aria: `Estructura orgánica de cuatro carbonos con carbonilo en carbono dos y sustituyentes bromo y metilo en carbono tres`,
+          nodes: [
+            { id: `c1`, x: 56, y: 96, label: `H₃C` },
+            { id: `c2`, x: 146, y: 96, label: `C` },
+            { id: `o2`, x: 146, y: 32, label: `O` },
+            { id: `c3`, x: 236, y: 96, label: `C` },
+            { id: `br`, x: 236, y: 32, label: `Br` },
+            { id: `m3`, x: 236, y: 158, label: `CH₃` },
+            { id: `c4`, x: 326, y: 96, label: `CH₃` }
+          ],
+          bonds: [
+            { from: `c1`, to: `c2`, order: 1 },
+            { from: `c2`, to: `o2`, order: 2 },
+            { from: `c2`, to: `c3`, order: 1 },
+            { from: `c3`, to: `br`, order: 1 },
+            { from: `c3`, to: `m3`, order: 1 },
+            { from: `c3`, to: `c4`, order: 1 }
+          ]
+        },
+        options: [
+          { key: `A`, text: `3-bromo-3-metil-2-butanona` },
+          { key: `B`, text: `2-bromo-propanal` },
+          { key: `C`, text: `3-bromo-2-propanona` },
+          { key: `D`, text: `2-bromo-butanal` }
+        ],
+        correct: `A`,
+        feedback: `Cadena principal de 4 carbonos (butanona) con el carbonilo en C2. En C3 se ubican un bromo y un metilo, ordenados alfabéticamente: 3-bromo-3-metil-2-butanona.`
+      },
+      {
+        id: `i2_q7`,
+        num: 7,
+        prompt: `¿Cuál es la fórmula molecular del 2-oxobutanal?`,
+        options: [
+          { key: `A`, html: `<span class="chem-formula">C₄H₆O₂</span>` },
+          { key: `B`, html: `<span class="chem-formula">C₄H₈O</span>` },
+          { key: `C`, html: `<span class="chem-formula">C₄H₈O₂</span>` },
+          { key: `D`, html: `<span class="chem-formula">C₄H₄O₂</span>` }
+        ],
+        correct: `A`,
+        feedback: `La estructura del 2-oxobutanal es CH₃—CH₂—C(=O)—CHO. Al contar sus átomos se obtiene 4 carbonos, 6 hidrógenos y 2 oxígenos (C₄H₆O₂).`
+      },
+      {
+        id: `i2_q8`,
+        num: 8,
+        prompt: `De las propiedades y aplicaciones de los ácidos carboxílicos, ¿cuál de las siguientes afirmaciones es CORRECTA?`,
+        options: [
+          { key: `A`, text: `Son compuestos orgánicos completamente apolares.` },
+          { key: `B`, text: `Forman puentes de hidrógeno con el agua.` },
+          { key: `C`, text: `Tienen puntos de fusión y ebullición inferiores a los alcoholes de parecida masa molecular.` },
+          { key: `D`, text: `Son los principales responsables de los aromas dulces de muchas frutas.` }
+        ],
+        correct: `B`,
+        feedback: `El grupo carboxilo (—COOH) presenta enlaces O—H y C=O altamente polares capaces de formar puentes de hidrógeno con el agua (y dímeros entre sí, elevando su punto de ebullición por sobre el de los alcoholes equivalentes).`
+      },
+      {
+        id: `i2_q9`,
+        num: 9,
+        prompt: `¿Cuál de las siguientes fórmulas condensadas corresponde al butanoato de metilo?`,
+        options: [
+          { key: `A`, html: `<span class="chem-formula">CH₃ — CH₂ — CH₂ — COO — CH₃</span>` },
+          { key: `B`, html: `<span class="chem-formula">CH₃ — COO — CH₂ — CH₃</span>` },
+          { key: `C`, html: `<span class="chem-formula">CH₃ — CH₂ — CHO — CH₃</span>` },
+          { key: `D`, html: `<span class="chem-formula">CH₃ — CH₂ — CH₂ — CO — CH₃</span>` }
+        ],
+        correct: `A`,
+        feedback: `«Butanoato» indica una porción acilo de 4 carbonos (CH₃—CH₂—CH₂—COO—) y «de metilo» indica el radical unido al oxígeno (—CH₃).`
+      },
+      {
+        id: `i2_q10`,
+        num: 10,
+        prompt: `¿Cuál de las siguientes fórmulas moleculares corresponde a un ácido carboxílico de 4 carbonos unidos en cadena carbonada con enlaces simples y sin ramificaciones?`,
+        options: [
+          { key: `A`, html: `<span class="chem-formula">C₄H₈O₂</span>` },
+          { key: `B`, html: `<span class="chem-formula">C₄H₈O</span>` },
+          { key: `C`, html: `<span class="chem-formula">C₄H₇O</span>` },
+          { key: `D`, html: `<span class="chem-formula">C₄H₆O₂</span>` }
+        ],
+        correct: `A`,
+        feedback: `El ácido butanoico tiene fórmula semidesarrollada CH₃—CH₂—CH₂—COOH, lo que suma 4 carbonos, 8 hidrógenos y 2 oxígenos (CₙH₂ₙO₂ → C₄H₈O₂).`
+      }
+    ];
+
+    const ITEM4_QUESTIONS = [
+      {
+        id: `i4_q1`,
+        num: 1,
+        prompt: `Identifica el nombre IUPAC correcto para la siguiente estructura orgánica:`,
+        molecule: {
+          width: 530,
+          height: 175,
+          aria: `Cadena principal de seis carbonos con grupo aldehído en un extremo, metilo en posición tres y cloro en posición cuatro`,
+          nodes: [
+            { id: `c6`, x: 46, y: 88, label: `H₃C` },
+            { id: `c5`, x: 126, y: 88, label: `CH₂` },
+            { id: `c4`, x: 208, y: 88, label: `CH` },
+            { id: `cl`, x: 208, y: 150, label: `Cl` },
+            { id: `c3`, x: 290, y: 88, label: `CH` },
+            { id: `m3`, x: 290, y: 28, label: `CH₃` },
+            { id: `c2`, x: 372, y: 88, label: `CH₂` },
+            { id: `c1`, x: 452, y: 88, label: `C` },
+            { id: `o1`, x: 452, y: 28, label: `O` },
+            { id: `h1`, x: 504, y: 88, label: `H` }
+          ],
+          bonds: [
+            { from: `c6`, to: `c5`, order: 1 },
+            { from: `c5`, to: `c4`, order: 1 },
+            { from: `c4`, to: `cl`, order: 1 },
+            { from: `c4`, to: `c3`, order: 1 },
+            { from: `c3`, to: `m3`, order: 1 },
+            { from: `c3`, to: `c2`, order: 1 },
+            { from: `c2`, to: `c1`, order: 1 },
+            { from: `c1`, to: `o1`, order: 2 },
+            { from: `c1`, to: `h1`, order: 1 }
+          ]
+        },
+        options: [
+          { key: `A`, text: `3-cloro-4-metilhexanal` },
+          { key: `B`, text: `4-cloro-3-metilhexanal` },
+          { key: `C`, text: `4-cloro-3-metilhexan-1-ona` },
+          { key: `D`, text: `3-metil-4-clorohexanal` }
+        ],
+        correct: `B`,
+        feedback: `El grupo aldehído (—CHO) define obligatoriamente el carbono 1. Contando desde la derecha: C2 (CH₂), C3 (metilo), C4 (cloro), C5 (CH₂), C6 (CH₃). Por orden alfabético: 4-cloro-3-metilhexanal.`
+      },
+      {
+        id: `i4_q2`,
+        num: 2,
+        prompt: `¿Cuál es la denominación IUPAC más precisa para la siguiente dicetona?`,
+        molecule: {
+          width: 390,
+          height: 155,
+          aria: `Cadena de cuatro carbonos con dos grupos carbonilo adyacentes en las posiciones dos y tres`,
+          nodes: [
+            { id: `c1`, x: 58, y: 102, label: `H₃C` },
+            { id: `c2`, x: 148, y: 102, label: `C` },
+            { id: `o2`, x: 148, y: 36, label: `O` },
+            { id: `c3`, x: 238, y: 102, label: `C` },
+            { id: `o3`, x: 238, y: 36, label: `O` },
+            { id: `c4`, x: 328, y: 102, label: `CH₃` }
+          ],
+          bonds: [
+            { from: `c1`, to: `c2`, order: 1 },
+            { from: `c2`, to: `o2`, order: 2 },
+            { from: `c2`, to: `c3`, order: 1 },
+            { from: `c3`, to: `o3`, order: 2 },
+            { from: `c3`, to: `c4`, order: 1 }
+          ]
+        },
+        options: [
+          { key: `A`, text: `butano-1,2-diona` },
+          { key: `B`, text: `2-oxobutanal` },
+          { key: `C`, text: `butano-2,3-diona` },
+          { key: `D`, text: `butano-2,3-dial` }
+        ],
+        correct: `C`,
+        feedback: `Es una cadena de 4 carbonos (butano) con dos grupos cetona ubicados en los carbonos 2 y 3, por lo que recibe el nombre butano-2,3-diona (o 2,3-butanodiona).`
+      },
+      {
+        id: `i4_q3`,
+        num: 3,
+        prompt: `Según las reglas IUPAC de nomenclatura sustitutiva para éteres, ¿cómo se nombra este compuesto?`,
+        molecule: {
+          width: 400,
+          height: 170,
+          aria: `Cadena de cuatro carbonos con un grupo metoxi unido al carbono dos`,
+          nodes: [
+            { id: `c1`, x: 56, y: 74, label: `H₃C` },
+            { id: `c2`, x: 148, y: 74, label: `CH` },
+            { id: `o2`, x: 148, y: 138, label: `OCH₃` },
+            { id: `c3`, x: 242, y: 74, label: `CH₂` },
+            { id: `c4`, x: 334, y: 74, label: `CH₃` }
+          ],
+          bonds: [
+            { from: `c1`, to: `c2`, order: 1 },
+            { from: `c2`, to: `o2`, order: 1 },
+            { from: `c2`, to: `c3`, order: 1 },
+            { from: `c3`, to: `c4`, order: 1 }
+          ]
+        },
+        options: [
+          { key: `A`, text: `3-metoxibutano` },
+          { key: `B`, text: `2-metoxibutano` },
+          { key: `C`, text: `butanoato de metilo` },
+          { key: `D`, text: `2-metilbutan-2-ol` }
+        ],
+        correct: `B`,
+        feedback: `La cadena carbonada más larga posee 4 carbonos (butano). El grupo alcoxi (—OCH₃, metoxi) se ubica en C2 para obtener el menor localizador: 2-metoxibutano.`
+      },
+      {
+        id: `i4_q4`,
+        num: 4,
+        prompt: `Considerando la jerarquía de grupos funcionales, ¿cuál es el nombre IUPAC del siguiente compuesto?`,
+        molecule: {
+          width: 470,
+          height: 185,
+          aria: `Cadena de cinco carbonos con grupo hidroxilo en posición dos, metilo en posición tres y bromo en posición cuatro`,
+          nodes: [
+            { id: `c1`, x: 52, y: 94, label: `H₃C` },
+            { id: `c2`, x: 142, y: 94, label: `CH` },
+            { id: `oh`, x: 142, y: 32, label: `OH` },
+            { id: `c3`, x: 232, y: 94, label: `CH` },
+            { id: `m3`, x: 232, y: 156, label: `CH₃` },
+            { id: `c4`, x: 322, y: 94, label: `CH` },
+            { id: `br`, x: 322, y: 32, label: `Br` },
+            { id: `c5`, x: 412, y: 94, label: `CH₃` }
+          ],
+          bonds: [
+            { from: `c1`, to: `c2`, order: 1 },
+            { from: `c2`, to: `oh`, order: 1 },
+            { from: `c2`, to: `c3`, order: 1 },
+            { from: `c3`, to: `m3`, order: 1 },
+            { from: `c3`, to: `c4`, order: 1 },
+            { from: `c4`, to: `br`, order: 1 },
+            { from: `c4`, to: `c5`, order: 1 }
+          ]
+        },
+        options: [
+          { key: `A`, text: `2-bromo-3-metilpentan-4-ol` },
+          { key: `B`, text: `4-bromo-3-metilpentan-2-ol` },
+          { key: `C`, text: `4-bromo-3-metilpentan-1-ol` },
+          { key: `D`, text: `3-metil-4-bromopentan-2-ona` }
+        ],
+        correct: `B`,
+        feedback: `El grupo alcohol (—OH) tiene mayor prioridad que el halogenuro (—Br) y el metilo, por lo que se numera desde la izquierda para darle el localizador 2 al hidroxilo: 4-bromo-3-metilpentan-2-ol.`
+      },
+      {
+        id: `i4_q5`,
+        num: 5,
+        prompt: `Determina el nombre IUPAC correcto para esta cetona halogenada y ramificada:`,
+        molecule: {
+          width: 520,
+          height: 185,
+          aria: `Cadena de seis carbonos con carbonilo en carbono dos, cloro en carbono cuatro y metilo en carbono cinco`,
+          nodes: [
+            { id: `c1`, x: 48, y: 92, label: `H₃C` },
+            { id: `c2`, x: 132, y: 92, label: `C` },
+            { id: `o2`, x: 132, y: 30, label: `O` },
+            { id: `c3`, x: 218, y: 92, label: `CH₂` },
+            { id: `c4`, x: 304, y: 92, label: `CH` },
+            { id: `cl`, x: 304, y: 154, label: `Cl` },
+            { id: `c5`, x: 390, y: 92, label: `CH` },
+            { id: `m5`, x: 390, y: 30, label: `CH₃` },
+            { id: `c6`, x: 474, y: 92, label: `CH₃` }
+          ],
+          bonds: [
+            { from: `c1`, to: `c2`, order: 1 },
+            { from: `c2`, to: `o2`, order: 2 },
+            { from: `c2`, to: `c3`, order: 1 },
+            { from: `c3`, to: `c4`, order: 1 },
+            { from: `c4`, to: `cl`, order: 1 },
+            { from: `c4`, to: `c5`, order: 1 },
+            { from: `c5`, to: `m5`, order: 1 },
+            { from: `c5`, to: `c6`, order: 1 }
+          ]
+        },
+        options: [
+          { key: `A`, text: `3-cloro-2-metilhexan-5-ona` },
+          { key: `B`, text: `5-metil-4-clorohexan-2-ona` },
+          { key: `C`, text: `4-cloro-5-metilhexan-2-ona` },
+          { key: `D`, text: `4-cloro-5-metilhexanal` }
+        ],
+        correct: `C`,
+        feedback: `El grupo principal cetona (C=O) recibe el menor localizador posible (C2 desde la izquierda). Los sustituyentes en C4 (cloro) y C5 (metilo) se citan en orden alfabético: 4-cloro-5-metilhexan-2-ona.`
+      },
+      {
+        id: `i4_q6`,
+        num: 6,
+        prompt: `Identifica el nombre IUPAC del siguiente ácido carboxílico sustituido:`,
+        molecule: {
+          width: 440,
+          height: 185,
+          aria: `Ácido carboxílico de cuatro carbonos con grupo metilo en carbono dos y cloro en carbono tres`,
+          nodes: [
+            { id: `c4`, x: 54, y: 94, label: `H₃C` },
+            { id: `c3`, x: 142, y: 94, label: `CH` },
+            { id: `cl`, x: 142, y: 156, label: `Cl` },
+            { id: `c2`, x: 230, y: 94, label: `CH` },
+            { id: `m2`, x: 230, y: 32, label: `CH₃` },
+            { id: `c1`, x: 318, y: 94, label: `C` },
+            { id: `o1`, x: 318, y: 32, label: `O` },
+            { id: `oh`, x: 394, y: 94, label: `OH` }
+          ],
+          bonds: [
+            { from: `c4`, to: `c3`, order: 1 },
+            { from: `c3`, to: `cl`, order: 1 },
+            { from: `c3`, to: `c2`, order: 1 },
+            { from: `c2`, to: `m2`, order: 1 },
+            { from: `c2`, to: `c1`, order: 1 },
+            { from: `c1`, to: `o1`, order: 2 },
+            { from: `c1`, to: `oh`, order: 1 }
+          ]
+        },
+        options: [
+          { key: `A`, text: `Ácido 2-cloro-3-metilbutanoico` },
+          { key: `B`, text: `Ácido 3-cloro-2-metilbutanoico` },
+          { key: `C`, text: `3-cloro-2-metilbutanoato de hidrógeno` },
+          { key: `D`, text: `Ácido 3-cloro-2-metilpropanoico` }
+        ],
+        correct: `B`,
+        feedback: `En los ácidos carboxílicos el carbono del grupo —COOH es siempre C1. Por lo tanto, el metilo queda en C2 y el cloro en C3: Ácido 3-cloro-2-metilbutanoico.`
+      },
+      {
+        id: `i4_q7`,
+        num: 7,
+        prompt: `¿Cuál es el nombre IUPAC correspondiente al siguiente éster ramificado?`,
+        molecule: {
+          width: 530,
+          height: 175,
+          aria: `Éster con cadena ácida de cuatro carbonos ramificada con metilo en carbono tres y grupo etilo unido al oxígeno`,
+          nodes: [
+            { id: `c4`, x: 48, y: 96, label: `H₃C` },
+            { id: `c3`, x: 128, y: 96, label: `CH` },
+            { id: `m3`, x: 128, y: 152, label: `CH₃` },
+            { id: `c2`, x: 208, y: 96, label: `CH₂` },
+            { id: `c1`, x: 288, y: 96, label: `C` },
+            { id: `o1`, x: 288, y: 32, label: `O` },
+            { id: `oe`, x: 358, y: 96, label: `O` },
+            { id: `e1`, x: 432, y: 96, label: `CH₂` },
+            { id: `e2`, x: 500, y: 96, label: `CH₃` }
+          ],
+          bonds: [
+            { from: `c4`, to: `c3`, order: 1 },
+            { from: `c3`, to: `m3`, order: 1 },
+            { from: `c3`, to: `c2`, order: 1 },
+            { from: `c2`, to: `c1`, order: 1 },
+            { from: `c1`, to: `o1`, order: 2 },
+            { from: `c1`, to: `oe`, order: 1 },
+            { from: `oe`, to: `e1`, order: 1 },
+            { from: `e1`, to: `e2`, order: 1 }
+          ]
+        },
+        options: [
+          { key: `A`, text: `Etanoato de 3-metilbutilo` },
+          { key: `B`, text: `3-metilbutanoato de metilo` },
+          { key: `C`, text: `2-metilbutanoato de etilo` },
+          { key: `D`, text: `3-metilbutanoato de etilo` }
+        ],
+        correct: `D`,
+        feedback: `La porción derivada del ácido (que incluye al C=O como C1) tiene 4 carbonos y un metilo en C3 (3-metilbutanoato). El radical unido al oxígeno simple tiene 2 carbonos (de etilo): 3-metilbutanoato de etilo.`
+      },
+      {
+        id: `i4_q8`,
+        num: 8,
+        prompt: `Aplicando las reglas de prioridad IUPAC para compuestos polifuncionales, ¿cómo se nombra esta molécula?`,
+        molecule: {
+          width: 500,
+          height: 185,
+          aria: `Aldehído de cinco carbonos con bromo en posición dos e hidroxilo en posición cuatro`,
+          nodes: [
+            { id: `c5`, x: 48, y: 94, label: `H₃C` },
+            { id: `c4`, x: 134, y: 94, label: `CH` },
+            { id: `oh`, x: 134, y: 32, label: `OH` },
+            { id: `c3`, x: 222, y: 94, label: `CH₂` },
+            { id: `c2`, x: 310, y: 94, label: `CH` },
+            { id: `br`, x: 310, y: 156, label: `Br` },
+            { id: `c1`, x: 398, y: 94, label: `C` },
+            { id: `o1`, x: 398, y: 32, label: `O` },
+            { id: `h1`, x: 462, y: 94, label: `H` }
+          ],
+          bonds: [
+            { from: `c5`, to: `c4`, order: 1 },
+            { from: `c4`, to: `oh`, order: 1 },
+            { from: `c4`, to: `c3`, order: 1 },
+            { from: `c3`, to: `c2`, order: 1 },
+            { from: `c2`, to: `br`, order: 1 },
+            { from: `c2`, to: `c1`, order: 1 },
+            { from: `c1`, to: `o1`, order: 2 },
+            { from: `c1`, to: `h1`, order: 1 }
+          ]
+        },
+        options: [
+          { key: `A`, text: `4-bromo-2-hidroxipentanal` },
+          { key: `B`, text: `2-bromo-4-hidroxipentanal` },
+          { key: `C`, text: `4-bromo-5-oxopentan-2-ol` },
+          { key: `D`, text: `Ácido 2-bromo-4-hidroxipentanoico` }
+        ],
+        correct: `B`,
+        feedback: `El aldehído (—CHO) tiene prioridad sobre el alcohol (—OH) y el halogenuro (—Br), por lo que C1 es el carbonilo terminal y el grupo —OH se nombra como prefijo «hidroxi-». En orden alfabético: 2-bromo-4-hidroxipentanal.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & RUNTIME GUARDS
+    // =========================================================================
+    let appState = {
+      status: `start`, // 'start' | 'active' | 'submitted' | 'locked'
+      studentName: ``,
+      studentCourse: ``,
+      remainingSeconds: TOTAL_SECONDS,
+      warnings: 0,
+      activeTab: 1,
+      selectedZone: null,
+      encircledZones: [],
+      answersItem1: {},
+      answersItem2: {},
+      answersItem4: {},
+      finishReason: ``
+    };
+
+    let timerInterval = null;
+    let lastInfractionAt = 0;
+
+    // =========================================================================
+    // 3. STATE PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent fallback in standalone preview
+      }
+    }
+
+    async function loadInitialState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object` && saved.status) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Proceed with clean default state
+      }
+    }
+
+    // =========================================================================
+    // 4. GRADING ENGINE (60% Exigency: 1.2 min, 4.0 at 19.2 pts, 7.0 max)
+    // =========================================================================
+    function computeChileanGrade(points) {
+      const pCut = MAX_POINTS * EXIGENCY; // 19.2
+      let grade = MIN_GRADE;
+      if (points <= pCut) {
+        grade = MIN_GRADE + ((PASS_GRADE - MIN_GRADE) / pCut) * points;
+      } else {
+        grade = PASS_GRADE + ((MAX_GRADE - PASS_GRADE) / (MAX_POINTS - pCut)) * (points - pCut);
+      }
+      grade = Math.max(MIN_GRADE, Math.min(MAX_GRADE, grade));
+      return Math.round(grade * 10) / 10;
+    }
+
+    function formatGradeCL(gradeNumber) {
+      return gradeNumber.toFixed(1).replace(`.`, `,`);
+    }
+
+    function computeScoreBreakdown() {
+      let pts1 = 0;
+      ITEM1_GROUPS.forEach(function(g) {
+        if (appState.answersItem1[g.id] === g.correct) {
+          pts1 += 1;
+        }
+      });
+
+      let pts2 = 0;
+      ITEM2_QUESTIONS.forEach(function(q) {
+        if (appState.answersItem2[q.id] === q.correct) {
+          pts2 += 1;
+        }
+      });
+
+      let pts4 = 0;
+      ITEM4_QUESTIONS.forEach(function(q) {
+        if (appState.answersItem4[q.id] === q.correct) {
+          pts4 += 2;
+        }
+      });
+
+      const total = pts1 + pts2 + pts4;
+      const grade = computeChileanGrade(total);
+      const percent = Math.round((total / MAX_POINTS) * 100);
+      return { pts1: pts1, pts2: pts2, pts4: pts4, total: total, grade: grade, percent: percent };
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderItem1Cards() {
+      const container = document.getElementById(`fg-cards-container`);
+      if (!container) return;
+
+      let html = ``;
+      ITEM1_GROUPS.forEach(function(g) {
+        const isEncircled = appState.encircledZones.indexOf(g.id) !== -1;
+        const isFocused = appState.selectedZone === g.id;
+        const chosen = appState.answersItem1[g.id] || ``;
+        const statusText = chosen ? `Nombrado` : (isEncircled ? `Encerrado` : `Haz clic en #${g.id}`);
+        const statusClass = chosen ? `fg-status-pill done` : `fg-status-pill`;
+
+        let optionsHtml = `<option value="">Selecciona el grupo funcional…</option>`;
+        ALLOWED_GROUP_OPTIONS.forEach(function(opt) {
+          const sel = chosen === opt ? ` selected` : ``;
+          optionsHtml += `<option value="${opt}"${sel}>${opt}</option>`;
+        });
+
+        html += `
+          <div class="fg-card${isFocused ? ` active-card` : ``}" id="fg-card-${g.id}">
+            <div class="fg-card-header">
+              <span class="q-num">Grupo #${g.id}</span>
+              <span class="${statusClass}">${statusText}</span>
+            </div>
+            <label class="form-label" for="fg-select-${g.id}">Nombre del grupo funcional #${g.id}</label>
+            <select
+              id="fg-select-${g.id}"
+              class="form-control"
+              onfocus="focusZoneFromCard(${g.id})"
+              onchange="setItem1Answer(${g.id}, this.value)"
+            >
+              ${optionsHtml}
+            </select>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      syncMoleculeHotspots();
+    }
+
+    function syncMoleculeHotspots() {
+      ITEM1_GROUPS.forEach(function(g) {
+        const spot = document.getElementById(`fg-spot-${g.id}`);
+        if (!spot) return;
+        const isEncircled = appState.encircledZones.indexOf(g.id) !== -1 || Boolean(appState.answersItem1[g.id]);
+        const isFocused = appState.selectedZone === g.id;
+        spot.classList.toggle(`encircled`, isEncircled);
+        spot.classList.toggle(`focused`, isFocused);
+      });
+    }
+
+    function renderQuestionList(questions, containerId, answersMap, ptsEach, itemPrefix) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      let html = ``;
+      questions.forEach(function(q) {
+        const selected = answersMap[q.id] || ``;
+        const figHtml = q.molecule ? `<div class="chem-figure">${renderChemSVG(q.molecule)}</div>` : ``;
+
+        let optsHtml = ``;
+        q.options.forEach(function(opt) {
+          const isSel = selected === opt.key;
+          const labelContent = opt.html ? opt.html : opt.text;
+          optsHtml += `
+            <button
+              type="button"
+              class="option-btn${isSel ? ` selected` : ``}"
+              onclick="selectChoice('${itemPrefix}', '${q.id}', '${opt.key}')"
+              aria-pressed="${isSel ? `true` : `false`}"
+            >
+              <span class="option-letter">${opt.key}</span>
+              <span>${labelContent}</span>
+            </button>
+          `;
+        });
+
+        html += `
+          <article class="question-card${selected ? ` answered` : ``}" id="card-${q.id}">
+            <div class="q-header">
+              <span class="q-num">Pregunta ${q.num}</span>
+              <span class="q-pts">${ptsEach} ${ptsEach === 1 ? `punto` : `puntos`}</span>
+            </div>
+            <p class="q-prompt">${q.prompt}</p>
+            ${figHtml}
+            <div class="options-grid" role="group" aria-label="Alternativas pregunta ${q.num}">
+              ${optsHtml}
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function updateHUD() {
+      const infoEl = document.getElementById(`hud-student-info`);
+      if (infoEl) {
+        infoEl.textContent = `${appState.studentName} · ${appState.studentCourse}`;
+      }
+
+      const c1 = ITEM1_GROUPS.filter(function(g) { return Boolean(appState.answersItem1[g.id]); }).length;
+      const c2 = ITEM2_QUESTIONS.filter(function(q) { return Boolean(appState.answersItem2[q.id]); }).length;
+      const c4 = ITEM4_QUESTIONS.filter(function(q) { return Boolean(appState.answersItem4[q.id]); }).length;
+      const totalAns = c1 + c2 + c4;
+
+      const progEl = document.getElementById(`hud-progress`);
+      if (progEl) progEl.textContent = `${totalAns} / 24`;
+
+      const b1 = document.getElementById(`tab-badge-1`);
+      const b2 = document.getElementById(`tab-badge-2`);
+      const b4 = document.getElementById(`tab-badge-4`);
+      if (b1) b1.textContent = `${c1}/6`;
+      if (b2) b2.textContent = `${c2}/10`;
+      if (b4) b4.textContent = `${c4}/8`;
+
+      const warnEl = document.getElementById(`hud-warnings`);
+      const warnPill = document.getElementById(`hud-warnings-pill`);
+      if (warnEl) warnEl.textContent = `${appState.warnings} / 2`;
+      if (warnPill) warnPill.classList.toggle(`warning-active`, appState.warnings > 0);
+
+      const hintEl = document.getElementById(`submit-hint`);
+      if (hintEl) {
+        const missing = 24 - totalAns;
+        hintEl.textContent = missing === 0 ? `Todas las preguntas respondidas.` : `Faltan ${missing} preguntas por responder.`;
+      }
+
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById(`timer-display`);
+      const box = document.getElementById(`timer-box`);
+      const s = Math.max(0, appState.remainingSeconds);
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      const formatted = `${String(mins).padStart(2, `0`)}:${String(secs).padStart(2, `0`)}`;
+      if (display) display.textContent = formatted;
+      if (box) box.classList.toggle(`timer-urgent`, s <= 300);
+    }
+
+    function renderScreenVisibility() {
+      const startEl = document.getElementById(`screen-start`);
+      const examEl = document.getElementById(`screen-exam`);
+      const resEl = document.getElementById(`screen-results`);
+
+      if (!startEl || !examEl || !resEl) return;
+
+      startEl.classList.toggle(`hidden`, appState.status !== `start`);
+      examEl.classList.toggle(`hidden`, appState.status !== `active`);
+      resEl.classList.toggle(`hidden`, appState.status !== `submitted` && appState.status !== `locked`);
+
+      if (appState.status === `active`) {
+        renderItem1Cards();
+        renderQuestionList(ITEM2_QUESTIONS, `item2-questions`, appState.answersItem2, 1, `i2`);
+        renderQuestionList(ITEM4_QUESTIONS, `item4-questions`, appState.answersItem4, 2, `i4`);
+        switchTab(appState.activeTab || 1, true);
+        updateHUD();
+        startTimerLoop();
+      } else if (appState.status === `submitted` || appState.status === `locked`) {
+        stopTimerLoop();
+        renderResultsScreen();
+      } else {
+        stopTimerLoop();
+      }
+    }
+
+    function renderResultsScreen() {
+      const scores = computeScoreBreakdown();
+
+      const lockBanner = document.getElementById(`locked-alert-banner`);
+      if (lockBanner) lockBanner.classList.toggle(`hidden`, appState.status !== `locked`);
+
+      const kickerEl = document.getElementById(`result-status-kicker`);
+      if (kickerEl) {
+        if (appState.status === `locked`) {
+          kickerEl.textContent = `Evaluación Bloqueada (2/2 Infracciones)`;
+        } else if (appState.finishReason === `time_expired`) {
+          kickerEl.textContent = `Tiempo Agotado · Cierre Automático`;
+        } else {
+          kickerEl.textContent = `Evaluación Entregada`;
+        }
+      }
+
+      const titleEl = document.getElementById(`result-student-title`);
+      if (titleEl) titleEl.textContent = `${appState.studentName} (${appState.studentCourse})`;
+
+      const metaEl = document.getElementById(`result-meta-line`);
+      if (metaEl) {
+        metaEl.textContent = `Infracciones registradas: ${appState.warnings}/2 · Tiempo restante al cierre: ${Math.floor(appState.remainingSeconds / 60)}m ${appState.remainingSeconds % 60}s.`;
+      }
+
+      const ptsEl = document.getElementById(`res-points`);
+      const pctEl = document.getElementById(`res-percent`);
+      const i1El = document.getElementById(`res-i1`);
+      const i2El = document.getElementById(`res-i2`);
+      const i4El = document.getElementById(`res-i4`);
+      const gradeEl = document.getElementById(`res-grade`);
+      const verdictEl = document.getElementById(`res-grade-verdict`);
+
+      if (ptsEl) ptsEl.textContent = `${scores.total} / ${MAX_POINTS}`;
+      if (pctEl) pctEl.textContent = `${scores.percent}%`;
+      if (i1El) i1El.textContent = `${scores.pts1} / 6`;
+      if (i2El) i2El.textContent = `${scores.pts2} / 10`;
+      if (i4El) i4El.textContent = `${scores.pts4} / 16`;
+      if (gradeEl) gradeEl.textContent = formatGradeCL(scores.grade);
+      if (verdictEl) {
+        verdictEl.textContent = scores.grade >= 4.0
+          ? `Aprobado · Cumple exigencia del 60% (≥ 19,2 pts).`
+          : `Bajo nota de aprobación (requiere ≥ 19,2 pts para 4,0).`;
+      }
+
+      // Render detailed feedback
+      const listEl = document.getElementById(`results-review-list`);
+      if (!listEl) return;
+
+      let revHtml = `<h3>Ítem I · Molécula Polifuncional (6 pts)</h3>`;
+      ITEM1_GROUPS.forEach(function(g) {
+        const userAns = appState.answersItem1[g.id] || `Sin responder`;
+        const ok = userAns === g.correct;
+        revHtml += `
+          <div class="review-item ${ok ? `is-correct` : `is-wrong`}">
+            <div class="q-header">
+              <span class="q-num">Ítem I · Grupo #${g.id}</span>
+              <span class="status-chip ${ok ? `ok` : `bad`}">${ok ? `Correcta (+1 pto)` : `Incorrecta (0 pts)`}</span>
+            </div>
+            <p style="margin: 0 0 6px 0;"><strong>Tu respuesta:</strong> ${userAns} · <strong>Respuesta correcta:</strong> ${g.correct}</p>
+            <p style="margin: 0; color: var(--on-surface-variant);">${g.feedback}</p>
+          </div>
+        `;
+      });
+
+      revHtml += `<h3 style="margin-top: var(--space-lg);">Ítem II · Conceptos, Propiedades y Fórmulas (10 pts)</h3>`;
+      ITEM2_QUESTIONS.forEach(function(q) {
+        const userKey = appState.answersItem2[q.id] || ``;
+        const ok = userKey === q.correct;
+        const userOpt = q.options.find(function(o) { return o.key === userKey; });
+        const corrOpt = q.options.find(function(o) { return o.key === q.correct; });
+        const userLabel = userOpt ? `${userOpt.key}) ${userOpt.html || userOpt.text}` : `Sin responder`;
+        const corrLabel = corrOpt ? `${corrOpt.key}) ${corrOpt.html || corrOpt.text}` : q.correct;
+        revHtml += `
+          <div class="review-item ${ok ? `is-correct` : `is-wrong`}">
+            <div class="q-header">
+              <span class="q-num">Ítem II · Pregunta ${q.num}</span>
+              <span class="status-chip ${ok ? `ok` : `bad`}">${ok ? `Correcta (+1 pto)` : `Incorrecta (0 pts)`}</span>
+            </div>
+            <p style="margin: 0 0 6px 0; font-weight: 600;">${q.prompt}</p>
+            <p style="margin: 0 0 6px 0;"><strong>Tu respuesta:</strong> ${userLabel} · <strong>Correcta:</strong> ${corrLabel}</p>
+            <p style="margin: 0; color: var(--on-surface-variant);">${q.feedback}</p>
+          </div>
+        `;
+      });
+
+      revHtml += `<h3 style="margin-top: var(--space-lg);">Ítem IV · Reconocimiento y Nomenclatura IUPAC (16 pts)</h3>`;
+      ITEM4_QUESTIONS.forEach(function(q) {
+        const userKey = appState.answersItem4[q.id] || ``;
+        const ok = userKey === q.correct;
+        const userOpt = q.options.find(function(o) { return o.key === userKey; });
+        const corrOpt = q.options.find(function(o) { return o.key === q.correct; });
+        const userLabel = userOpt ? `${userOpt.key}) ${userOpt.text}` : `Sin responder`;
+        const corrLabel = corrOpt ? `${corrOpt.key}) ${corrOpt.text}` : q.correct;
+        revHtml += `
+          <div class="review-item ${ok ? `is-correct` : `is-wrong`}">
+            <div class="q-header">
+              <span class="q-num">Ítem IV · Pregunta ${q.num}</span>
+              <span class="status-chip ${ok ? `ok` : `bad`}">${ok ? `Correcta (+2 pts)` : `Incorrecta (0 pts)`}</span>
+            </div>
+            <p style="margin: 0 0 6px 0; font-weight: 600;">${q.prompt}</p>
+            <p style="margin: 0 0 6px 0;"><strong>Tu respuesta:</strong> ${userLabel} · <strong>Correcta:</strong> ${corrLabel}</p>
+            <p style="margin: 0; color: var(--on-surface-variant);">${q.feedback}</p>
+          </div>
+        `;
+      });
+
+      listEl.innerHTML = revHtml;
+    }
+
+    // =========================================================================
+    // 6. HOISTED EVENT HANDLERS (onclick / onchange / onsubmit)
+    // =========================================================================
+    function handleStartSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById(`student-name`);
+      const courseInput = document.getElementById(`student-course`);
+      const errBox = document.getElementById(`start-error`);
+
+      const nameVal = nameInput ? nameInput.value.trim() : ``;
+      const courseVal = courseInput ? courseInput.value : ``;
+
+      if (nameVal.length < 3) {
+        if (errBox) {
+          errBox.textContent = `Por favor ingresa tu nombre completo (mínimo 3 caracteres) para habilitar la prueba.`;
+          errBox.classList.remove(`hidden`);
+        }
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      if (!courseVal) {
+        if (errBox) {
+          errBox.textContent = `Debes seleccionar tu curso (II°A, II°B o II°C) antes de comenzar.`;
+          errBox.classList.remove(`hidden`);
+        }
+        if (courseInput) courseInput.focus();
+        return;
+      }
+
+      if (errBox) errBox.classList.add(`hidden`);
+
+      appState.status = `active`;
+      appState.studentName = nameVal;
+      appState.studentCourse = courseVal;
+      appState.remainingSeconds = TOTAL_SECONDS;
+      appState.warnings = 0;
+      appState.activeTab = 1;
+      appState.selectedZone = 1;
+      appState.encircledZones = [];
+      appState.answersItem1 = {};
+      appState.answersItem2 = {};
+      appState.answersItem4 = {};
+      appState.finishReason = ``;
+
+      saveState();
+      renderScreenVisibility();
+    }
+
+    function switchTab(tabNum, skipSave) {
+      appState.activeTab = tabNum;
+      const p1 = document.getElementById(`panel-item-1`);
+      const p2 = document.getElementById(`panel-item-2`);
+      const p4 = document.getElementById(`panel-item-4`);
+      const b1 = document.getElementById(`tab-btn-1`);
+      const b2 = document.getElementById(`tab-btn-2`);
+      const b4 = document.getElementById(`tab-btn-4`);
+
+      if (p1) p1.classList.toggle(`hidden`, tabNum !== 1);
+      if (p2) p2.classList.toggle(`hidden`, tabNum !== 2);
+      if (p4) p4.classList.toggle(`hidden`, tabNum !== 4);
+
+      if (b1) b1.classList.toggle(`active`, tabNum === 1);
+      if (b2) b2.classList.toggle(`active`, tabNum === 2);
+      if (b4) b4.classList.toggle(`active`, tabNum === 4);
+
+      const prevBtn = document.getElementById(`prev-item-btn`);
+      const nextBtn = document.getElementById(`next-item-btn`);
+      if (prevBtn) prevBtn.disabled = (tabNum === 1);
+      if (nextBtn) nextBtn.disabled = (tabNum === 4);
+
+      if (!skipSave) saveState();
+    }
+
+    function stepTab(dir) {
+      const order = [1, 2, 4];
+      const idx = order.indexOf(appState.activeTab);
+      const nextIdx = Math.max(0, Math.min(order.length - 1, idx + dir));
+      switchTab(order[nextIdx]);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function selectFunctionalZone(zoneId) {
+      if (appState.status !== `active`) return;
+      appState.selectedZone = zoneId;
+      if (appState.encircledZones.indexOf(zoneId) === -1) {
+        appState.encircledZones.push(zoneId);
+      }
+      renderItem1Cards();
+      updateHUD();
+      saveState();
+
+      const sel = document.getElementById(`fg-select-${zoneId}`);
+      if (sel) sel.focus();
+    }
+
+    function handleZoneKey(event, zoneId) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectFunctionalZone(zoneId);
+      }
+    }
+
+    function focusZoneFromCard(zoneId) {
+      appState.selectedZone = zoneId;
+      if (appState.encircledZones.indexOf(zoneId) === -1) {
+        appState.encircledZones.push(zoneId);
+      }
+      syncMoleculeHotspots();
+      ITEM1_GROUPS.forEach(function(g) {
+        const card = document.getElementById(`fg-card-${g.id}`);
+        if (card) card.classList.toggle(`active-card`, g.id === zoneId);
+      });
+    }
+
+    function setItem1Answer(zoneId, val) {
+      if (appState.status !== `active`) return;
+      if (val) {
+        appState.answersItem1[zoneId] = val;
+        if (appState.encircledZones.indexOf(zoneId) === -1) {
+          appState.encircledZones.push(zoneId);
+        }
+      } else {
+        delete appState.answersItem1[zoneId];
+      }
+      renderItem1Cards();
+      updateHUD();
+      saveState();
+    }
+
+    function selectChoice(itemPrefix, qId, optionKey) {
+      if (appState.status !== `active`) return;
+      if (itemPrefix === `i2`) {
+        appState.answersItem2[qId] = optionKey;
+        renderQuestionList(ITEM2_QUESTIONS, `item2-questions`, appState.answersItem2, 1, `i2`);
+      } else if (itemPrefix === `i4`) {
+        appState.answersItem4[qId] = optionKey;
+        renderQuestionList(ITEM4_QUESTIONS, `item4-questions`, appState.answersItem4, 2, `i4`);
+      }
+      updateHUD();
+      saveState();
+    }
+
+    function handleManualSubmit(btn) {
+      if (appState.status !== `active`) return;
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar Entrega Final`;
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Finalizar y Entregar Evaluación`;
+          }
+        }, 4500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Finalizar y Entregar Evaluación`;
+      }
+      finalizeExam(`submitted`, `manual`);
+    }
+
+    function closeInfractionModal() {
+      const modal = document.getElementById(`infraction-modal`);
+      if (modal) modal.classList.add(`hidden`);
+    }
+
+    function handleResetExam(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar Reinicio`;
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Nueva Evaluación`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Nueva Evaluación`;
+      }
+
+      appState = {
+        status: `start`,
+        studentName: ``,
+        studentCourse: ``,
+        remainingSeconds: TOTAL_SECONDS,
+        warnings: 0,
+        activeTab: 1,
+        selectedZone: null,
+        encircledZones: [],
+        answersItem1: {},
+        answersItem2: {},
+        answersItem4: {},
+        finishReason: ``
+      };
+
+      const nameInput = document.getElementById(`student-name`);
+      const courseInput = document.getElementById(`student-course`);
+      if (nameInput) nameInput.value = ``;
+      if (courseInput) courseInput.value = ``;
+
+      saveState();
+      renderScreenVisibility();
+    }
+
+    function downloadReport() {
+      const s = computeScoreBreakdown();
+      const lines = [
+        `CONTROL N°2 - GRUPOS FUNCIONALES (QUÍMICA ORGÁNICA II° MEDIO)`,
+        `==============================================================`,
+        `Estudiante: ${appState.studentName}`,
+        `Curso: ${appState.studentCourse}`,
+        `Estado: ${appState.status === `locked` ? `BLOQUEADO POR SISTEMA ANTI-TRAMPA (2/2)` : `ENTREGADO`}`,
+        `Infracciones: ${appState.warnings} / 2`,
+        `Puntaje Total: ${s.total} / ${MAX_POINTS} puntos (${s.percent}%)`,
+        `Desglose: Ítem I = ${s.pts1}/6 | Ítem II = ${s.pts2}/10 | Ítem IV = ${s.pts4}/16`,
+        `Nota Final (Exigencia 60%, Escala 1,2 - 7,0): ${formatGradeCL(s.grade)}`,
+        ``,
+        `--- DETALLE DE RESPUESTAS ---`
+      ];
+
+      ITEM1_GROUPS.forEach(function(g) {
+        const u = appState.answersItem1[g.id] || `Sin responder`;
+        lines.push(`Ítem I #${g.id}: Tu respuesta = ${u} | Correcta = ${g.correct}`);
+      });
+      ITEM2_QUESTIONS.forEach(function(q) {
+        const u = appState.answersItem2[q.id] || `-`;
+        lines.push(`Ítem II P${q.num}: Tu respuesta = ${u} | Correcta = ${q.correct}`);
+      });
+      ITEM4_QUESTIONS.forEach(function(q) {
+        const u = appState.answersItem4[q.id] || `-`;
+        lines.push(`Ítem IV P${q.num}: Tu respuesta = ${u} | Correcta = ${q.correct}`);
+      });
+
+      const content = lines.join(`\n`);
+      const safeName = (appState.studentName || `estudiante`).toLowerCase().replace(/[^a-z0-9]+/g, `_`);
+      const filename = `control2_grupos_funcionales_${safeName}.txt`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      }
+    }
+
+    // =========================================================================
+    // 7. TIMER & ANTI-CHEAT ENGINE
+    // =========================================================================
+    function startTimerLoop() {
+      stopTimerLoop();
+      timerInterval = setInterval(function() {
+        if (appState.status !== `active`) {
+          stopTimerLoop();
+          return;
+        }
+        appState.remainingSeconds -= 1;
+        updateTimerDisplay();
+        if (appState.remainingSeconds % 10 === 0) {
+          saveState();
+        }
+        if (appState.remainingSeconds <= 0) {
+          appState.remainingSeconds = 0;
+          finalizeExam(`submitted`, `time_expired`);
+        }
+      }, 1000);
+    }
+
+    function stopTimerLoop() {
+      if (timerInterval !== null) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function finalizeExam(newStatus, reason) {
+      stopTimerLoop();
+      closeInfractionModal();
+      appState.status = newStatus;
+      appState.finishReason = reason;
+      saveState();
+      renderScreenVisibility();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function handleSecurityInfraction(reason) {
+      if (appState.status !== `active`) return;
+
+      const now = Date.now();
+      if (now - lastInfractionAt < 1200) return;
+      lastInfractionAt = now;
+
+      appState.warnings += 1;
+      updateHUD();
+
+      if (appState.warnings >= 2) {
+        finalizeExam(`locked`, `security_lock`);
+        return;
+      }
+
+      saveState();
+      const modal = document.getElementById(`infraction-modal`);
+      const reasonEl = document.getElementById(`modal-reason`);
+      if (reasonEl) reasonEl.textContent = `Motivo: ${reason}`;
+      if (modal) modal.classList.remove(`hidden`);
+    }
+
+    document.addEventListener(`visibilitychange`, function() {
+      if (document.hidden && appState.status === `active`) {
+        handleSecurityInfraction(`Se detectó un cambio de pestaña o ventana oculta.`);
+      }
+    });
+
+    window.addEventListener(`blur`, function() {
+      if (appState.status === `active`) {
+        handleSecurityInfraction(`La ventana de evaluación perdió el foco (posible cambio de aplicación o ventana).`);
+      }
+    });
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadInitialState();
+      renderScreenVisibility();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
